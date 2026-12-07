@@ -1,0 +1,21 @@
+{
+  "name": "سنجینو | ابزارهای آنلاین و هوشمند",
+  "short_name": "سنجینو",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e0d",
+  "theme_color": "#101312",
+  "description": "ابزارهای آنلاین فارسی برای محاسبه، تبدیل و مدیریت مالی",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
