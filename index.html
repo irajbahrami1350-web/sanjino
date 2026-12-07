@@ -217,6 +217,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   @keyframes sjCardIn{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){.mobilebar button,.mobilebar .mb-icon,.mobilebar .mb-label{transition:none!important}}
+
+/* SANJINO ULTRA admin console */
+#adminPanel .feature-card{position:relative;overflow:hidden;border:1px solid var(--line);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#adminPanel .feature-card:focus-within,#adminPanel .feature-card:hover{transform:translateY(-2px);border-color:rgba(163,230,53,.4);box-shadow:0 14px 35px rgba(0,0,0,.12)}
+#adminPanel .kpi{min-width:0}#adminPanel .notice{border-radius:14px;padding:12px;background:rgba(163,230,53,.07);border:1px solid rgba(163,230,53,.18);line-height:1.8}
+#adminChatLog>div{padding:10px 12px;border-radius:12px;background:var(--surface-2,var(--surface));margin:7px 0;line-height:1.8;overflow-wrap:anywhere}
+#adminChatLog .admin-user{border-inline-start:3px solid var(--mint)}#adminChatLog .admin-assistant{border-inline-start:3px solid #8b7bff}
+@media(prefers-reduced-motion:reduce){#adminPanel .feature-card{transition:none}}
 </style>
 </head>
 <body><a class="skip" href="#main">پرش به محتوا</a><div class="splash" id="splash" role="status" aria-label="در حال بارگذاری"><div class="spin"></div><b>سنجینو</b></div>
@@ -369,6 +377,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="field"><label><input type="checkbox" id="setNoAnim" style="width:auto"> کاهش انیمیشن</label></div>
 <div class="action-row"><button class="btn primary" id="setSave">ذخیرهٔ تنظیمات</button><button class="btn secondary" id="setReset">بازنشانی</button></div></div>
 <div class="feature-card"><h3>🕘 تاریخچهٔ فعالیت‌ها</h3><p>آخرین اقدام‌هایی که در این دستگاه انجام شده است.</p><div class="mini-list" id="actList"></div><button class="btn secondary danger" id="actClear" style="margin-top:10px">پاک‌کردن تاریخچه</button></div></div></section>
+<div class="panel" style="margin-top:14px;border:1px solid rgba(163,230,53,.28)"><div class="panel-title"><h3>مركز مدیریت SANJINO</h3><span class="muted">ULTRA CONTROL</span></div><p class="muted">داشبورد مدیریتی و دستیار اختصاصی پروژه.</p><button class="btn primary" type="button" data-go="adminPanel">ورود به پنل مدیریت ←</button></div>
+
+<section class="page" id="adminPanel">
+<div class="panel" style="background:linear-gradient(125deg,#14251f,#101615);border:1px solid rgba(163,230,53,.25);overflow:hidden">
+<div class="ultra-kicker"><span class="ultra-pulse"></span> SANJINO ULTRA · CONTROL CENTER</div>
+<h2 style="font-size:clamp(25px,5vw,38px);margin:12px 0 6px">مرکز فرماندهی سنجینو</h2>
+<p class="muted">مدیریت ابزارها، سلامت تجربه کاربری و دستیار پروژه در یک محیط واحد.</p>
+<div class="chips"><span>LOCAL CONSOLE</span><span>نسخه مدیریتی</span><span>آماده اتصال امن</span></div>
+</div>
+<div class="sj-kpis" style="margin-top:14px">
+<div class="kpi"><small>وضعیت رابط</small><b style="color:var(--mint)">فعال</b><span>پنل محلی در مرورگر</span></div>
+<div class="kpi"><small>اتصال هوش مصنوعی</small><b>در انتظار بک‌اند</b><span>کلید عمومی ذخیره نشده</span></div>
+<div class="kpi"><small>زیرساخت</small><b>GitHub Pages</b><span>وب‌سایت استاتیک</span></div>
+</div>
+<div class="feature-grid" style="margin-top:14px">
+<div class="feature-card"><h3>✦ دستیار اختصاصی سنجینو</h3><p>دستیار پروژه برای برنامه‌ریزی، بررسی بخش‌ها و پیشنهاد بهبود. تا زمان راه‌اندازی بک‌اند امن، پاسخ‌ها محلی و نمایشی‌اند و به مدل هوش مصنوعی وصل نیستند.</p>
+<div id="adminChatLog" class="mini-list" aria-live="polite" style="min-height:110px;max-height:270px;overflow:auto;margin:12px 0"><div class="notice"><b>دستیار سنجینو:</b> سلام! من در این نسخه نقش راهنمای داخلی پنل را دارم. برای اتصال واقعی باید API از طریق بک‌اند امن فراخوانی شود.</div></div>
+<div class="field"><label for="adminPrompt">پیام به دستیار</label><textarea id="adminPrompt" rows="3" placeholder="مثلاً: برای رشد سنجینو چه کاری را اولویت بدهم؟"></textarea></div>
+<div class="action-row"><button class="btn primary" id="adminAsk">ارسال به دستیار</button><button class="btn secondary" id="adminClearChat">پاک‌کردن گفتگو</button></div>
+</div>
+<div class="feature-card"><h3>⚙️ تنظیمات اتصال API</h3><p>آدرس پایهٔ سرویس طبق مشخصاتی که دادی تنظیم شده است. کلید API را در این صفحه وارد یا ذخیره نکن.</p>
+<div class="field"><label for="adminBaseUrl">Base URL</label><input id="adminBaseUrl" value="https://api.gapgpt.ir/v1" readonly dir="ltr"></div>
+<div class="field"><label for="adminApiState">وضعیت کلید</label><input id="adminApiState" value="برای امنیت، کلیدی در سایت قرار نگرفته است." readonly></div>
+<div class="notice">برای اتصال واقعی، یک بک‌اند واسط لازم است. کلید تازه باید فقط در Secret/Environment Variable سمت سرور نگهداری شود؛ نه در HTML، JavaScript، LocalStorage یا GitHub.</div>
+</div>
+<div class="feature-card"><h3>🛡️ امنیت و دسترسی</h3><p>این نسخهٔ GitHub Pages پنل را در مرورگر نمایش می‌دهد؛ احراز هویت مدیریتی واقعی و دسترسی امن سروری ندارد.</p>
+<ul><li>هیچ کلید API در مخزن قرار نمی‌گیرد.</li><li>اطلاعات محلی این دستگاه، دادهٔ مرکزی سایت نیست.</li><li>برای مدیریت واقعی کاربران و محتوا، بک‌اند و ورود امن لازم است.</li></ul>
+</div>
+<div class="feature-card"><h3>🚀 نقشهٔ راه پنل</h3><div class="mini-list"><div>۱. بک‌اند امن و نگهداری Secretها</div><div>۲. دستیار هوش مصنوعی متصل به GapGPT</div><div>۳. مدیریت محتوا، ابزارها و تبلیغات</div><div>۴. گزارش بازدید و رویدادها از منبع واقعی</div><div>۵. نقش‌های مدیر و ویرایشگر با احراز هویت</div></div></div>
+</div>
+</section>
 </main>
 <div class="shell adslot" aria-label="جایگاه تبلیغات"><div class="ad-label">تبلیغات</div><div id="pos-article-display-123377"></div></div>
 <footer class="footer"><div class="shell footer-inner"><span>© SANJINO ULTRA · نسخهٔ پیشرفته</span><span>اطلاعات بازار برای آگاهی عمومی است؛ نه توصیه مالی.</span></div></footer></div></div>
@@ -1029,6 +1068,17 @@ if ('serviceWorker' in navigator) {
       .catch(function () { /* The website remains usable if offline caching is unavailable. */ });
   });
 }
+
+// SANJINO admin assistant: local guidance only until a secure server proxy is configured.
+(function(){
+ const $=id=>document.getElementById(id);
+ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const log=$('adminChatLog');
+ function answer(q){const t=q.toLowerCase();if(/api|هوش|دستیار|gapgpt/.test(t))return 'اول بک‌اند واسط امن را راه‌اندازی می‌کنیم. آدرس سرویس https://api.gapgpt.ir/v1 است؛ کلید فقط باید در متغیر محیطی سرور باشد. سپس درخواست‌ها از سرور به مدل فرستاده می‌شوند.';if(/امن|کلید|secret|رمز/.test(t))return 'کلید قبلی را باطل و کلید تازه تولید کن. هرگز آن را در GitHub، فایل HTML، کد مرورگر یا LocalStorage قرار نده. این پنل فعلاً احراز هویت سروری ندارد.';if(/بازدید|آمار|کاربر|عضو/.test(t))return 'آمار واقعی بازدید و اعضا در سایت استاتیک قابل استخراج مطمئن نیست. برای آن به تحلیل‌گر و پایگاه داده/بک‌اند نیاز داریم.';if(/محتوا|ابزار|سئو|رشد/.test(t))return 'پیشنهاد من: ابتدا ابزارهای پربازدید را کامل و سریع نگه داریم، برای هر ابزار صفحهٔ توضیح و FAQ بسازیم، سپس گزارش استفادهٔ واقعی را به پنل وصل کنیم.';return 'در این نسخه می‌توانم راهنمایی محلی درباره ساخت و مدیریت سنجینو بدهم. برای پاسخ‌گویی واقعی مدل، باید اتصال امن API از طریق بک‌اند فعال شود.';}
+ $('adminAsk')?.addEventListener('click',()=>{const q=$('adminPrompt')?.value.trim();if(!q)return;log.insertAdjacentHTML('beforeend','<div class="admin-user"><b>مدیر:</b> '+esc(q)+'</div><div class="admin-assistant"><b>دستیار سنجینو:</b> '+esc(answer(q))+'<small style="display:block;opacity:.65;margin-top:5px">پاسخ محلی · بدون فراخوانی API</small></div>');$('adminPrompt').value='';log.scrollTop=log.scrollHeight;});
+ $('adminPrompt')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('adminAsk')?.click()});
+ $('adminClearChat')?.addEventListener('click',()=>{log.innerHTML='<div class="notice"><b>دستیار سنجینو:</b> گفتگو پاک شد. این دستیار تا اتصال بک‌اند، حالت راهنمای محلی دارد.</div>'});
+})();
 </script>
 
 </body></html>
