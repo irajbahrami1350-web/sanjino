@@ -237,6 +237,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .mobilebar .more-icon-only{min-width:0;}
  .mobilebar .admin-shortcut.active{opacity:.9;filter:none;}
 }
+
+/* SANJINO floating AI assistant */
+.sj-ai-fab{position:fixed;z-index:80;left:18px;bottom:94px;width:58px;height:58px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:linear-gradient(145deg,#b7f36b,#70c83e);color:#14220b;box-shadow:0 12px 34px rgba(80,160,40,.34);display:grid;place-items:center;cursor:pointer;transition:transform .22s,box-shadow .22s}
+.sj-ai-fab:hover{transform:translateY(-4px) rotate(-3deg);box-shadow:0 16px 38px rgba(80,160,40,.42)}
+.sj-ai-fab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sj-ai-fab .sj-ai-pulse{position:absolute;inset:-5px;border:1px solid rgba(163,230,53,.55);border-radius:24px;animation:sjAiPulse 2.4s infinite}
+@keyframes sjAiPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.28);opacity:0}}
+.sj-ai-window{position:fixed;z-index:90;left:16px;bottom:164px;width:min(370px,calc(100vw - 32px));max-height:min(570px,calc(100dvh - 190px));display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 24px 80px rgba(0,0,0,.32);direction:rtl}
+.sj-ai-window.open{display:flex;animation:sjAiIn .22s ease-out}
+@keyframes sjAiIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.sj-ai-head{display:flex;align-items:center;gap:10px;padding:14px 15px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,rgba(163,230,53,.13),transparent)}
+.sj-ai-avatar{width:38px;height:38px;border-radius:13px;background:rgba(163,230,53,.2);display:grid;place-items:center;color:var(--text)}
+.sj-ai-avatar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sj-ai-head strong{display:block;font-size:14px}.sj-ai-head small{color:var(--muted);font-size:10px}
+.sj-ai-close{margin-inline-start:auto;border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer;padding:4px 8px}
+.sj-ai-messages{padding:14px;overflow:auto;min-height:145px;flex:1}
+.sj-ai-msg{padding:10px 12px;margin:7px 0;border-radius:14px;line-height:1.85;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.sj-ai-msg.bot{background:var(--surface2,var(--surface-2));border:1px solid var(--line);border-top-right-radius:5px}
+.sj-ai-msg.user{background:rgba(163,230,53,.14);border:1px solid rgba(163,230,53,.24);border-top-left-radius:5px}
+.sj-ai-status{padding:0 14px 9px;color:var(--muted);font-size:10px}
+.sj-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.sj-ai-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--surface2,var(--surface));color:var(--text);font:inherit;font-size:12px;outline:none}
+.sj-ai-form button{border:0;border-radius:12px;padding:0 15px;background:var(--mint,#a3e635);color:#17220d;font-weight:800;cursor:pointer}
+@media(max-width:560px){.sj-ai-fab{left:14px;bottom:100px;width:54px;height:54px;border-radius:18px}.sj-ai-window{left:10px;bottom:164px;width:calc(100vw - 20px);max-height:calc(100dvh - 185px)}}
+@media(prefers-reduced-motion:reduce){.sj-ai-fab,.sj-ai-window{transition:none;animation:none}.sj-ai-fab .sj-ai-pulse{animation:none}}
+
 </style>
 </head>
 <body><a class="skip" href="#main">پرش به محتوا</a><div class="splash" id="splash" role="status" aria-label="در حال بارگذاری"><div class="spin"></div><b>سنجینو</b></div>
@@ -430,7 +456,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <button data-go="calc" aria-label="ماشین‌حساب‌ها"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><span class="mb-label">محاسبه</span></button>
 <button data-go="more" class="more-icon-only" aria-label="بخش‌های بیشتر" title="بیشتر"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><path d="M5 5h.01M12 5h.01M19 5h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></span></button>
 <button data-go="adminPanel" class="admin-shortcut" aria-label="مدیریت" title="مدیریت"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mb-label">مدیریت</span></button>
-</nav><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="drawer" id="drawer" hidden><div class="drawer-bg" data-close-drawer></div><nav class="drawer-panel" id="drawerPanel" aria-label="منوی کامل"></nav></div><div class="notif" id="notifPanel" hidden><div class="panel-title"><h3>اعلان‌ها</h3><button class="btn secondary" id="notifClear">پاک‌کردن</button></div><div class="mini-list" id="notifList"></div></div><button class="totop" id="toTop" hidden aria-label="بازگشت به بالا">↑</button>
+</nav>
+<button class="sj-ai-fab" id="sanjinoAiFab" type="button" aria-label="بازکردن دستیار هوشمند سنجینو" title="دستیار هوشمند">
+<span class="sj-ai-pulse" aria-hidden="true"></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.8 8l4.8 1.8-4.8 1.8L12 16.4l-1.8-4.8-4.8-1.8L10.2 8 12 3.2Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/><path d="M5 3v3M3.5 4.5h3"/></svg>
+</button>
+<section class="sj-ai-window" id="sanjinoAiWindow" role="dialog" aria-modal="false" aria-label="دستیار هوشمند سنجینو">
+ <div class="sj-ai-head"><span class="sj-ai-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14 8l5.2 2-5.2 2-2 5.2L10 12l-5.2-2L10 8l2-5.2Z"/><path d="M19 16v5m-2.5-2.5h5"/></svg></span><div><strong>دستیار هوشمند سنجینو</strong><small>نسخه آزمایشی رابط کاربری</small></div><button class="sj-ai-close" id="sanjinoAiClose" type="button" aria-label="بستن">×</button></div>
+ <div class="sj-ai-messages" id="sanjinoAiMessages"><div class="sj-ai-msg bot">سلام! من دستیار سنجینو هستم ✨
+فعلاً پنجره و گفتگو در حالت نمایشی هستند؛ API هنوز متصل نشده است.</div></div>
+ <div class="sj-ai-status" id="sanjinoAiStatus">اتصال API: در انتظار راه‌اندازی امن سرور</div>
+ <form class="sj-ai-form" id="sanjinoAiForm"><input id="sanjinoAiInput" autocomplete="off" placeholder="پیامت را بنویس..." aria-label="پیام شما"><button type="submit">ارسال</button></form>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="drawer" id="drawer" hidden><div class="drawer-bg" data-close-drawer></div><nav class="drawer-panel" id="drawerPanel" aria-label="منوی کامل"></nav></div><div class="notif" id="notifPanel" hidden><div class="panel-title"><h3>اعلان‌ها</h3><button class="btn secondary" id="notifClear">پاک‌کردن</button></div><div class="mini-list" id="notifList"></div></div><button class="totop" id="toTop" hidden aria-label="بازگشت به بالا">↑</button>
 <div class="tool-modal" id="toolModal" aria-hidden="true"><div class="tool-modal-backdrop" data-close-modal></div><div class="tool-modal-card" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle"><button class="modal-close" type="button" data-close-modal aria-label="بستن">×</button><span class="eyebrow">محاسبه‌گر سنجینو</span><h2 id="toolModalTitle">ابزار</h2><p id="toolModalDesc">مقادیر را وارد کن.</p><div id="toolModalFields" class="modal-fields"></div><button class="btn primary" id="runLabTool">محاسبه کن</button><div class="result modal-result" id="toolModalResult"><small>نتیجه اینجا نمایش داده می‌شود.</small></div><small class="modal-note">خروجی صرفاً محاسبهٔ ریاضی بر اساس ورودی‌های توست.</small></div></div>
 <script>
 'use strict';
@@ -1091,6 +1130,21 @@ if ('serviceWorker' in navigator) {
  $('adminAsk')?.addEventListener('click',()=>{const q=$('adminPrompt')?.value.trim();if(!q)return;log.insertAdjacentHTML('beforeend','<div class="admin-user"><b>مدیر:</b> '+esc(q)+'</div><div class="admin-assistant"><b>دستیار سنجینو:</b> '+esc(answer(q))+'<small style="display:block;opacity:.65;margin-top:5px">پاسخ محلی · بدون فراخوانی API</small></div>');$('adminPrompt').value='';log.scrollTop=log.scrollHeight;});
  $('adminPrompt')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('adminAsk')?.click()});
  $('adminClearChat')?.addEventListener('click',()=>{log.innerHTML='<div class="notice"><b>دستیار سنجینو:</b> گفتگو پاک شد. این دستیار تا اتصال بک‌اند، حالت راهنمای محلی دارد.</div>'});
+})();
+</script>
+
+
+<script>
+/* SANJINO assistant UI demo. No API key or external API request is stored in this public page. */
+(function(){
+ const fab=document.getElementById('sanjinoAiFab'), win=document.getElementById('sanjinoAiWindow'), close=document.getElementById('sanjinoAiClose'), form=document.getElementById('sanjinoAiForm'), input=document.getElementById('sanjinoAiInput'), messages=document.getElementById('sanjinoAiMessages');
+ if(!fab||!win||!form||!input||!messages)return;
+ function toggle(open){win.classList.toggle('open',open);if(open)setTimeout(()=>input.focus(),80);fab.setAttribute('aria-expanded',String(open));}
+ fab.addEventListener('click',()=>toggle(!win.classList.contains('open')));
+ close?.addEventListener('click',()=>toggle(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+ function add(text,kind){const el=document.createElement('div');el.className='sj-ai-msg '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');input.value='';add('این نسخه فقط برای آزمایش ظاهر و جریان گفتگو است. برای دریافت پاسخ واقعی از GapGPT باید API را از طریق یک بک‌اند امن متصل کنیم؛ کلید API در این سایت عمومی قرار داده نشده است.','bot');});
 })();
 </script>
 
