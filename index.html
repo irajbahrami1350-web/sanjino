@@ -919,21 +919,21 @@ document.querySelectorAll('.sidenav a[data-nav]').forEach(a=>a.classList.toggle(
  const $id=id=>document.getElementById(id);
  const val=id=>($id(id)?.value||'').trim();
  const faNum=n=>new Intl.NumberFormat('fa-IR').format(n);
- function updateStats(){const t=val('aiText');$id('aiWords').textContent=faNum(t?t.split(/\\s+/).filter(Boolean).length:0);$id('aiChars').textContent=faNum(t.length)}
- function slugify(t){return t.toLowerCase().trim().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,90)||'sanjino-page'}
+ function updateStats(){const t=val('aiText');$id('aiWords').textContent=faNum(t?t.split(/\s+/).filter(Boolean).length:0);$id('aiChars').textContent=faNum(t.length)}
+ function slugify(t){return t.toLowerCase().trim().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').slice(0,90)||'sanjino-page'}
  function show(id,html){const e=$id(id);if(e)e.innerHTML=html}
  function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
  $id('aiText')?.addEventListener('input',updateStats);updateStats();
  $id('aiBuildSeo')?.addEventListener('click',()=>{
   const topic=val('aiTopic'),body=val('aiText');if(!topic&&!body){show('aiOutput','<small>ابتدا موضوع یا متن را وارد کن.</small>');return}
-  const title=(topic||body.split(/[.!؟\\n]/)[0]).slice(0,60);
-  const desc=(body||topic).replace(/\\s+/g,' ').slice(0,155);
+  const title=(topic||body.split(/[.!؟\n]/)[0]).slice(0,60);
+  const desc=(body||topic).replace(/\s+/g,' ').slice(0,155);
   const slug=slugify(topic||title);
   show('aiOutput','<b>عنوان پیشنهادی:</b><p>'+esc(title)+'</p><b>توضیح متا:</b><p>'+esc(desc)+'</p><b>نشانی پیشنهادی:</b><p dir="ltr">'+esc(slug)+'</p><small>پیشنهاد اولیه است؛ پیش از انتشار، صحت و یکتایی را بررسی کن.</small>');
  });
  $id('aiQuickSummary')?.addEventListener('click',()=>{
   const t=val('aiText');if(!t){show('aiOutput','<small>ابتدا متن را وارد کن.</small>');return}
-  const sentences=t.split(/(?<=[.!؟])\\s+|\\n+/).map(x=>x.trim()).filter(Boolean);
+  const sentences=t.split(/(?<=[.!؟])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
   show('aiOutput','<b>خلاصه استخراجی (نه تولیدشده با مدل AI):</b><p>'+esc(sentences.slice(0,Math.min(3,sentences.length)).join(' '))+'</p>');
  });
  $id('aiClear')?.addEventListener('click',()=>{$id('aiTopic').value='';$id('aiText').value='';updateStats();show('aiOutput','<small>متن پاک شد.</small>')});
@@ -942,7 +942,7 @@ document.querySelectorAll('.sidenav a[data-nav]').forEach(a=>a.classList.toggle(
  const DKEY='sanjino-local-draft-v1';
  $id('aiDraftSave')?.addEventListener('click',()=>{const d={title:val('aiDraftTitle'),body:val('aiDraftBody'),savedAt:Date.now()};try{localStorage.setItem(DKEY,JSON.stringify(d));show('aiDraftStatus','<small>پیش‌نویس روی همین دستگاه ذخیره شد.</small>')}catch(e){show('aiDraftStatus','<small>ذخیره‌سازی در مرورگر در دسترس نیست.</small>')}});
  $id('aiDraftLoad')?.addEventListener('click',()=>{try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d){show('aiDraftStatus','<small>پیش‌نویسی پیدا نشد.</small>');return}$id('aiDraftTitle').value=d.title||'';$id('aiDraftBody').value=d.body||'';show('aiDraftStatus','<small>پیش‌نویس بازیابی شد.</small>')}catch(e){show('aiDraftStatus','<small>پیش‌نویس قابل بازیابی نیست.</small>')}});
- $id('aiDraftExport')?.addEventListener('click',()=>{const title=val('aiDraftTitle'),body=val('aiDraftBody');if(!title&&!body){show('aiDraftStatus','<small>چیزی برای خروجی وجود ندارد.</small>');return}const blob=new Blob(['# '+title+'\\n\\n'+body],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(slugify(title)||'sanjino-draft')+'.md';a.click();URL.revokeObjectURL(url)});
+ $id('aiDraftExport')?.addEventListener('click',()=>{const title=val('aiDraftTitle'),body=val('aiDraftBody');if(!title&&!body){show('aiDraftStatus','<small>چیزی برای خروجی وجود ندارد.</small>');return}const blob=new Blob(['# '+title+'\n\n'+body],{type:'text/markdown;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(slugify(title)||'sanjino-draft')+'.md';a.click();URL.revokeObjectURL(url)});
  // Improve accessible naming for any remaining unlabeled form controls.
  document.querySelectorAll('input,select,textarea').forEach(el=>{
   if(el.type==='hidden'||el.hasAttribute('aria-label')||el.labels?.length)return;
