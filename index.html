@@ -225,6 +225,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #adminChatLog>div{padding:10px 12px;border-radius:12px;background:var(--surface-2,var(--surface));margin:7px 0;line-height:1.8;overflow-wrap:anywhere}
 #adminChatLog .admin-user{border-inline-start:3px solid var(--mint)}#adminChatLog .admin-assistant{border-inline-start:3px solid #8b7bff}
 @media(prefers-reduced-motion:reduce){#adminPanel .feature-card{transition:none}}
+
+/* Bottom dock: quiet admin shortcut and icon-only More action */
+@media(max-width:560px){
+ .mobilebar{grid-template-columns:repeat(6,minmax(0,1fr));}
+ .mobilebar .admin-shortcut{opacity:.42;filter:saturate(.55);transform:scale(.94);}
+ .mobilebar .admin-shortcut .mb-icon{width:34px;height:30px;}
+ .mobilebar .admin-shortcut svg{width:19px;height:19px;}
+ .mobilebar .admin-shortcut .mb-label{font-size:9px;}
+ .mobilebar .more-icon-only .mb-label{display:none;}
+ .mobilebar .more-icon-only{min-width:0;}
+ .mobilebar .admin-shortcut.active{opacity:.9;filter:none;}
+}
 </style>
 </head>
 <body><a class="skip" href="#main">پرش به محتوا</a><div class="splash" id="splash" role="status" aria-label="در حال بارگذاری"><div class="spin"></div><b>سنجینو</b></div>
@@ -416,7 +428,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <button data-go="markets" aria-label="قیمت‌ها"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V4m5 15v-7m5 7V7M2 20h20"/></svg></span><span class="mb-label">بازار</span></button>
 <button data-go="dashboard" aria-label="داشبورد"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span><span class="mb-label">داشبورد</span></button>
 <button data-go="calc" aria-label="ماشین‌حساب‌ها"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span><span class="mb-label">محاسبه</span></button>
-<button data-go="more" aria-label="بخش‌های بیشتر"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><path d="M5 5h.01M12 5h.01M19 5h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></span><span class="mb-label">بیشتر</span></button>
+<button data-go="more" class="more-icon-only" aria-label="بخش‌های بیشتر" title="بیشتر"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><path d="M5 5h.01M12 5h.01M19 5h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></span></button>
+<button data-go="adminPanel" class="admin-shortcut" aria-label="مدیریت" title="مدیریت"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mb-label">مدیریت</span></button>
 </nav><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="drawer" id="drawer" hidden><div class="drawer-bg" data-close-drawer></div><nav class="drawer-panel" id="drawerPanel" aria-label="منوی کامل"></nav></div><div class="notif" id="notifPanel" hidden><div class="panel-title"><h3>اعلان‌ها</h3><button class="btn secondary" id="notifClear">پاک‌کردن</button></div><div class="mini-list" id="notifList"></div></div><button class="totop" id="toTop" hidden aria-label="بازگشت به بالا">↑</button>
 <div class="tool-modal" id="toolModal" aria-hidden="true"><div class="tool-modal-backdrop" data-close-modal></div><div class="tool-modal-card" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle"><button class="modal-close" type="button" data-close-modal aria-label="بستن">×</button><span class="eyebrow">محاسبه‌گر سنجینو</span><h2 id="toolModalTitle">ابزار</h2><p id="toolModalDesc">مقادیر را وارد کن.</p><div id="toolModalFields" class="modal-fields"></div><button class="btn primary" id="runLabTool">محاسبه کن</button><div class="result modal-result" id="toolModalResult"><small>نتیجه اینجا نمایش داده می‌شود.</small></div><small class="modal-note">خروجی صرفاً محاسبهٔ ریاضی بر اساس ورودی‌های توست.</small></div></div>
 <script>
